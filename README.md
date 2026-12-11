@@ -1,0 +1,36 @@
+# ai-cs-digest
+
+AI/CS news scraper + daily digest bot.
+
+Scrapes arXiv (cs.AI/cs.LG/cs.CL), Hacker News, a handful of AI lab
+blogs (OpenAI/Anthropic/Google DeepMind), and the TechCrunch AI RSS
+feed; reduces each new story into a short summary; posts one daily
+digest to Discord (#ai-cs-digest).
+
+Status: scaffold phase, no application code yet. See `docs/PRD.md`
+for full scope, data sources, stack decisions, and open questions
+still awaiting Jordan's sign-off.
+
+Phase 2 (automated content creation from digest items) is explicitly
+deferred — not part of this repo's v1 and not started until its own
+scoping conversation happens.
+
+Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
+
+## Status
+
+- [x] Repo + profile created
+- [x] PRD drafted (docs/PRD.md)
+- [ ] Scaffold (Next.js app, CI, test runner) — see Linear team WAY
+- [ ] Data model
+- [ ] Ingesters (arXiv, HN/blogs/TechCrunch)
+- [ ] Summarizer
+- [ ] Digest formatter + Discord poster
+- [ ] Scheduler
+
+## Contributing
+
+Public repo, no PII — this project only ever touches public news
+content. DB change scripts are committed as files and reviewed, never
+run directly against a shared/prod database by automation. No API
+keys or tokens committed to the repo.
