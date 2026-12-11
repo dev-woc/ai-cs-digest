@@ -23,8 +23,8 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 - [x] PRD drafted (docs/PRD.md)
 - [x] Scaffold (Next.js app, CI, test runner) — see Linear team WAY
 - [x] Data model — SQL migrations in `db/migrations/` (applied manually)
-- [ ] Ingesters (arXiv, HN/blogs/TechCrunch)
-- [ ] Summarizer
+- [x] Ingesters (arXiv, HN/blogs/TechCrunch)
+- [x] Summarizer
 - [ ] Digest formatter + Discord poster
 - [ ] Scheduler
 
@@ -32,7 +32,8 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 
 - Node >= 24.15
 - `npm install`
-- `cp .env.example .env.local` and fill in your own Neon `DATABASE_URL`
+- `cp .env.example .env.local` and fill in your own Neon `DATABASE_URL` (plus the
+  summarizer vars below, if you're running that)
 - `npm run dev` (http://localhost:3000)
 - `npm run lint`
 - `npm test`
@@ -50,6 +51,27 @@ window, sorted by submission date, and stores them in `raw_items`.
   windows insert nothing twice.
 - Failures are logged and returned as `ok: false` with `errors`.
 - No scheduler wiring yet (WAY-111).
+
+## Summarizer
+
+`runSummarize()` (`lib/summarize`) turns each unsummarized `raw_items` row into a
+2-4 sentence summary via the house model pool (the CliProxyAPI gateway), stores
+it in `summaries`, and isolates failures per item so one bad item can't block the
+batch. Items are taken from both ingesters. See
+[`lib/summarize/README.md`](lib/summarize/README.md) for the full contract.
+
+Env vars (see `.env.example`): `SUMMARIZER_BASE_URL` (default
+`http://127.0.0.1:8317`), `SUMMARIZER_API_KEY` (required; a deployment secret —
+no key is ever committed to this repo), `SUMMARIZER_MODELS` (comma-separated,
+cheapest first), `SUMMARIZER_MAX_MODEL_ATTEMPTS` (default 2), `SUMMARIZE_LIMIT`
+(default 50).
+
+- Library only — no API route, no scheduler wiring yet (WAY-111).
+- Every stored summary carries its source title and link, copied from
+  `raw_items` at insert time as ground truth, never from the model
+  (`db/migrations/0002_summary_provenance.sql`).
+- A response that isn't 2-4 sentences, or that cites a URL other than its own
+  source, is rejected and the next model in the pool is tried.
 
 ## Contributing
 
