@@ -21,12 +21,21 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 
 - [x] Repo + profile created
 - [x] PRD drafted (docs/PRD.md)
-- [ ] Scaffold (Next.js app, CI, test runner) — see Linear team WAY
+- [x] Scaffold (Next.js app, CI, test runner) — see Linear team WAY
 - [ ] Data model
 - [ ] Ingesters (arXiv, HN/blogs/TechCrunch)
 - [ ] Summarizer
 - [ ] Digest formatter + Discord poster
 - [ ] Scheduler
+
+## Local dev
+
+- Node >= 24.15
+- `npm install`
+- `cp .env.example .env.local` and fill in your own Neon `DATABASE_URL`
+- `npm run dev` (http://localhost:3000)
+- `npm run lint`
+- `npm test`
 
 ## Contributing
 
