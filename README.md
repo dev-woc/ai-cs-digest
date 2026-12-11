@@ -25,7 +25,7 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 - [x] Data model — SQL migrations in `db/migrations/` (applied manually)
 - [x] Ingesters (arXiv, HN/blogs/TechCrunch)
 - [x] Summarizer
-- [ ] Digest formatter + Discord poster
+- [x] Digest formatter + Discord poster
 - [ ] Scheduler
 
 ## Local dev
@@ -33,7 +33,7 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 - Node >= 24.15
 - `npm install`
 - `cp .env.example .env.local` and fill in your own Neon `DATABASE_URL` (plus the
-  summarizer vars below, if you're running that)
+  summarizer and digest vars below, if you're running those)
 - `npm run dev` (http://localhost:3000)
 - `npm run lint`
 - `npm test`
@@ -72,6 +72,33 @@ cheapest first), `SUMMARIZER_MAX_MODEL_ATTEMPTS` (default 2), `SUMMARIZE_LIMIT`
   (`db/migrations/0002_summary_provenance.sql`).
 - A response that isn't 2-4 sentences, or that cites a URL other than its own
   source, is rejected and the next model in the pool is tried.
+
+## Digest
+
+`runDigest()` (`lib/digest`) groups today's unposted summaries by source, formats
+them into one or more Discord messages under the length limit, verifies the
+destination channel, posts to `#ai-cs-digest`, and marks each item posted. An
+empty day posts a single "no items" message. See
+[`lib/digest/README.md`](lib/digest/README.md) for the full contract.
+
+Env vars (see `.env.example`): `DISCORD_BOT_TOKEN` (required; a deployment
+secret — never logged, never in an error or result), `DISCORD_CHANNEL_ID`
+(required; the only channel id the codebase knows), `DISCORD_CHANNEL_NAME`
+(default `ai-cs-digest`), `DIGEST_MAX_CHARS` (default 1900, against Discord's
+2000 cap), `DIGEST_LOOKBACK_HOURS` (default 24), `DIGEST_MAX_ITEMS` (default
+100).
+
+- Library only — **no API route, no cron, no Vercel config**; scheduling is
+  WAY-111.
+- Grouping order is arXiv, Hacker News, Blogs (OpenAI/Anthropic/DeepMind),
+  TechCrunch, then any other source under its own heading. Nothing is dropped.
+- Mentions are suppressed (`allowed_mentions: { parse: [] }`) because titles and
+  summaries come from scraped content.
+- The run refuses to post unless `DISCORD_CHANNEL_ID` resolves to
+  `DISCORD_CHANNEL_NAME`, so a wrong id fails closed.
+- A failed run is reported (`ok: false`) and never sends the "no items" message,
+  so a broken run can't look like a quiet day.
+- `runDigest({ dryRun: true })` formats without posting, for review.
 
 ## Contributing
 
