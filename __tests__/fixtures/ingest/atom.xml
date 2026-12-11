@@ -1,0 +1,17 @@
+<!-- TEST FIXTURE — not real data -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fixture Atom</title>
+  <entry>
+    <title>Atom Entry</title>
+    <link rel="self" href="https://fixture.test/self"/>
+    <link rel="alternate" href="https://fixture.test/atom-1"/>
+    <id>urn:fixture:1</id>
+    <published>2025-12-09T08:00:00Z</published>
+    <updated>2025-12-10T08:00:00Z</updated>
+    <summary>Atom &lt;b&gt;summary&lt;/b&gt;</summary>
+  </entry>
+  <entry>
+    <title>Atom No Link</title>
+    <id>urn:fixture:2</id>
+  </entry>
+</feed>

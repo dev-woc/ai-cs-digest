@@ -1,0 +1,25 @@
+<!-- TEST FIXTURE — not real data -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fixture Feed</title>
+    <item>
+      <title><![CDATA[Fixture One & Friends]]></title>
+      <link>http://fixture.test/a/?utm_source=x</link>
+      <guid isPermaLink="false">guid-1</guid>
+      <pubDate>Wed, 10 Dec 2025 10:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Hello <b>world</b> &amp; more</p>]]></description>
+      <dc:creator>Fixture Author</dc:creator>
+    </item>
+    <item>
+      <title>Fixture Two</title>
+      <link>https://fixture.test/b</link>
+      <description/>
+    </item>
+    <item>
+      <title>No link here</title>
+    </item>
+    <item>
+      <link>https://fixture.test/c</link>
+    </item>
+  </channel>
+</rss>
