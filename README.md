@@ -22,7 +22,7 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 - [x] Repo + profile created
 - [x] PRD drafted (docs/PRD.md)
 - [x] Scaffold (Next.js app, CI, test runner) — see Linear team WAY
-- [ ] Data model
+- [x] Data model — SQL migrations in `db/migrations/` (applied manually)
 - [ ] Ingesters (arXiv, HN/blogs/TechCrunch)
 - [ ] Summarizer
 - [ ] Digest formatter + Discord poster
