@@ -37,6 +37,20 @@ Stack: Next.js + Neon (Postgres) on Vercel. Scheduled via Vercel Cron.
 - `npm run lint`
 - `npm test`
 
+## arXiv ingester
+
+`runArxivIngest()` (`lib/ingest/arxiv`) pulls cs.AI / cs.LG / cs.CL papers from
+the official API (`http://export.arxiv.org/api/query`) over a 7-day lookback
+window, sorted by submission date, and stores them in `raw_items`.
+
+- Rate limits: requests are sequential with >= 3s between them
+  (https://info.arxiv.org/help/api/tou.html); at most 500 results per run
+  (5 pages of 100).
+- Dedupe: by versionless arXiv ID via `seen_items`; re-runs and overlapping
+  windows insert nothing twice.
+- Failures are logged and returned as `ok: false` with `errors`.
+- No scheduler wiring yet (WAY-111).
+
 ## Contributing
 
 Public repo, no PII — this project only ever touches public news
