@@ -1,0 +1,9 @@
+{
+  "_comment": "TEST FIXTURE — not real data",
+  "hits": [
+    { "objectID": "1", "title": "New LLM released", "url": "https://fixture.test/llm", "author": "alice", "created_at_i": 1765360000 },
+    { "objectID": "2", "title": "Ask HN: Is Claude any good?", "author": "bob", "created_at_i": 1765360100 },
+    { "objectID": "3", "title": "A new gardening tool", "url": "https://fixture.test/garden", "author": "carol", "created_at_i": 1765360200 },
+    { "objectID": "4", "title": "Rail systems explained", "url": "https://fixture.test/rail", "author": "dan", "created_at_i": 1765360300 }
+  ]
+}

@@ -1,0 +1,11 @@
+<!-- TEST FIXTURE — not real data -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.anthropic.com/news/fresh-post</loc><lastmod>2026-12-10T10:00:00.000Z</lastmod></url>
+  <url><loc>https://www.anthropic.com/news/no-title-post</loc><lastmod>2026-12-09T10:00:00.000Z</lastmod></url>
+  <url><loc>https://www.anthropic.com/news/seen-post</loc><lastmod>2026-12-09T11:00:00.000Z</lastmod></url>
+  <url><loc>https://www.anthropic.com/news/old-post</loc><lastmod>2026-11-01T10:00:00.000Z</lastmod></url>
+  <url><loc>https://www.anthropic.com/news/announcements</loc><lastmod>2026-12-10T10:00:00.000Z</lastmod></url>
+  <url><loc>https://www.anthropic.com/news/models</loc></url>
+  <url><loc>https://www.anthropic.com/news/index-no-lastmod</loc></url>
+  <url><loc>https://www.anthropic.com/research/other</loc><lastmod>2026-12-10T10:00:00.000Z</lastmod></url>
+</urlset>
